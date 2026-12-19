@@ -1,0 +1,34 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "eventTime": "2026-12-19T14:10:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstanceAttribute",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.0.25",
+      "userAgent": "aws-sdk-python",
+      "readOnly": true,
+      "requestParameters": {
+        "attribute": "instanceType",
+        "instanceId": "i-0123456789abcdef0"
+      },
+      "responseElements": {
+        "instanceType": "t3.micro"
+      },
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/operations-role/maintenance-session",
+        "accountId": "000000000000",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "userName": "operations-role"
+          }
+        }
+      },
+      "eventCategory": "Management",
+      "managementEvent": true
+    }
+  ]
+}

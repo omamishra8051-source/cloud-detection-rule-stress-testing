@@ -1,0 +1,23 @@
+title: AWS EC2 User Data Retrieval Attempt
+id: 4b9fb9b6-3c63-4e45-94b7-26aeb2e8b6d7
+status: experimental
+description: Detects CloudTrail requests for the userData attribute, which may expose installation scripts or embedded secrets.
+author: Om Aditya Mishra
+date: 2026/12/19
+references:
+  - https://stratus-red-team.cloud/attack-techniques/AWS/aws.discovery.ec2-download-user-data/
+tags:
+  - attack.discovery
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: ec2.amazonaws.com
+    eventName: DescribeInstanceAttribute
+    requestParameters.attribute: userData
+  condition: selection
+falsepositives:
+  - Approved security testing
+  - Incident response or infrastructure troubleshooting
+level: medium
