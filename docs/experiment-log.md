@@ -120,3 +120,21 @@ Test whether the generalized rule detects a valid attack variant that was not us
 The baseline rule failed on the held-out variant because it included the original user-agent value. The generalized rule detected the held-out variant because it used the stable CloudTrail behaviour: `DescribeInstanceAttribute` with the `userData` attribute.
 
 The result provides an initial example of generalisation beyond the exact attack procedure. The experiment is limited to one technique and one held-out variant.
+
+## EXP-0003: Benign near-miss false-alarm evaluation
+
+**Date:** 2026-12-19
+
+**Status:** Complete
+
+### Objective
+
+Measure whether the generalized rule creates false alarms when approved activity produces the same CloudTrail event pattern as the simulated attack.
+
+### Added benign activity
+
+An approved operations role requested EC2 user data through:
+
+```text
+ec2:DescribeInstanceAttribute
+requestParameters.attribute: userData
