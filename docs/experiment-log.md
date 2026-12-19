@@ -75,3 +75,18 @@ List generated rules, logs, scripts, and result files.
 ### Notes
 
 Record problems, changes, and follow-up actions.
+
+## EXP-0001: Baseline versus generalized detection
+
+**Date:** 2026-12-19
+
+**Status:** Complete
+
+### Objective
+
+Test whether an over-specific detection rule misses a valid attack variant while a generalized rule detects both the original attack and the variant.
+
+### Technique
+
+```text
+aws.discovery.ec2-download-user-data
