@@ -1,0 +1,19 @@
+title: AWS EC2 User Data Retrieval Attempt - Baseline
+id: 8d8ccfe1-c87a-4a1a-9d1e-3318665e174e
+status: experimental
+description: Baseline rule generated from the exact documented attack procedure.
+author: Om Aditya Mishra
+date: 2026/12/19
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: ec2.amazonaws.com
+    eventName: DescribeInstanceAttribute
+    requestParameters.attribute: userData
+    userAgent: stratus-red-team-simulation
+  condition: selection
+falsepositives:
+  - Approved security testing
+level: medium
