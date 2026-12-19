@@ -138,3 +138,37 @@ An approved operations role requested EC2 user data through:
 ```text
 ec2:DescribeInstanceAttribute
 requestParameters.attribute: userData
+
+## EXP-0004: Context-aware rule refinement
+
+**Date:** 2026-12-19
+
+**Status:** Complete
+
+### Objective
+
+Test whether a context-aware refinement can reduce false alarms without reducing detection of original, observed, or held-out attack variants.
+
+### Rules compared
+
+1. **Baseline rule:** Includes the original user-agent value.
+2. **Generalized rule:** Uses only stable CloudTrail event fields.
+3. **Context-aware refined rule:** Uses the generalized conditions but excludes the approved `operations-role`.
+
+### Results
+
+| Rule | Detection rate | False-alarm rate | False negatives |
+|---|---:|---:|---:|
+| Baseline | 0.33 | 0.00 | 2 |
+| Generalized | 1.00 | 0.50 | 0 |
+| Context-aware refined | 1.00 | 0.00 | 0 |
+
+### Interpretation
+
+The baseline rule detected the original attack but missed both attack variants because it depended on the original user-agent value.
+
+The generalized rule detected all attack events, including the held-out variant, but produced a false alarm on approved operations activity.
+
+The context-aware refined rule excluded the documented approved operations role. It preserved detection of the original, observed, and held-out attack variants while removing the false alarm in this dataset.
+
+The result is limited to one technique, two variants, and two benign events. The exclusion condition may not generalise to every organisation and must be evaluated against additional identities and workflows.

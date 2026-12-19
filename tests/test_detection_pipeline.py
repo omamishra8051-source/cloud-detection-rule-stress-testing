@@ -1,6 +1,10 @@
 from pathlib import Path
 
-from scripts.test_detection import event_matches, load_events
+from scripts.test_detection import (
+    event_matches,
+    load_events,
+    rule_matches_event,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,21 +30,20 @@ BENIGN_LOG = (
 )
 
 
-def load_rule_selection(rule_path):
+def load_rule_detection(rule_path):
     import yaml
 
     with rule_path.open("r", encoding="utf-8") as file:
         rule = yaml.safe_load(file)
 
-    return rule["detection"]["selection"]
-
+    return rule["detection"]
 
 def rule_detects(rule_path, log_path):
-    selection = load_rule_selection(rule_path)
+    detection = load_rule_detection(rule_path)
     events = load_events(log_path)
 
     return any(
-        event_matches(event, selection)
+        rule_matches_event(event, detection)
         for event in events
     )
 
@@ -75,3 +78,30 @@ def test_baseline_rule_detects_original():
 
 def test_baseline_rule_ignores_benign_event():
     assert not rule_detects(BASELINE_RULE, BENIGN_LOG)
+
+REFINED_RULE = (
+    ROOT
+    / "rules/refined/aws_ec2_download_userdata_context_aware.yml"
+)
+
+
+def test_refined_rule_detects_original():
+    assert rule_detects(REFINED_RULE, ORIGINAL_LOG)
+
+
+def test_refined_rule_detects_observed_variant():
+    assert rule_detects(REFINED_RULE, OBSERVED_VARIANT_LOG)
+
+
+def test_refined_rule_detects_held_out_variant():
+    assert rule_detects(REFINED_RULE, HELD_OUT_VARIANT_LOG)
+
+
+def test_refined_rule_ignores_approved_operations_activity():
+    approved_log = (
+        ROOT
+        / "data/raw/cloudtrail/benign/"
+        "ec2_describe_userdata_approved.json"
+    )
+
+    assert not rule_detects(REFINED_RULE, approved_log)

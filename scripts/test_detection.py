@@ -25,6 +25,32 @@ def event_matches(event, selection):
 
     return True
 
+def rule_matches_event(event, detection):
+    selection_matches = event_matches(
+        event,
+        detection["selection"],
+    )
+
+    if not selection_matches:
+        return False
+
+    condition = detection.get("condition", "selection")
+
+    if condition == "selection":
+        return True
+
+    if " and not " in condition:
+        excluded_name = condition.split(" and not ", 1)[1].strip()
+        excluded_matches = event_matches(
+            event,
+            detection[excluded_name],
+        )
+        return not excluded_matches
+
+    raise ValueError(
+        f"Unsupported Sigma condition: {condition}"
+    )
+
 
 def load_events(path):
     with path.open("r", encoding="utf-8") as file:
@@ -47,7 +73,7 @@ def main():
     with open(args.rule, "r", encoding="utf-8") as file:
         rule = yaml.safe_load(file)
 
-    selection = rule["detection"]["selection"]
+    detection = rule["detection"]
     log_directory = Path(args.logs)
 
     log_files = sorted(log_directory.rglob("*.json"))
@@ -60,9 +86,9 @@ def main():
     for log_file in log_files:
         events = load_events(log_file)
         detected = any(
-            event_matches(event, selection)
-            for event in events
-        )
+            rule_matches_event(event, detection)
+             for event in events
+         )
 
         category = log_file.parent.name
         expected = category != "benign"
