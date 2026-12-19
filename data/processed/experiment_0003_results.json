@@ -1,0 +1,117 @@
+{
+  "experiment_id": "EXP-0002",
+  "generated_at": "2026-12-19T14:44:39.812012+00:00",
+  "log_directory": "data/raw/cloudtrail",
+  "evaluations": [
+    {
+      "rule": "baseline",
+      "rule_path": "rules\\generated\\aws_ec2_download_userdata_baseline.yml",
+      "metrics": {
+        "total_files": 5,
+        "true_positives": 1,
+        "false_negatives": 2,
+        "false_positives": 0,
+        "true_negatives": 2,
+        "detection_rate": 0.3333333333333333,
+        "false_alarm_rate": 0.0
+      },
+      "records": [
+        {
+          "rule": "baseline",
+          "file": "data\\raw\\cloudtrail\\benign\\ec2_describe_instance_benign.json",
+          "category": "benign",
+          "detected": false,
+          "expected": false,
+          "correct": true
+        },
+        {
+          "rule": "baseline",
+          "file": "data\\raw\\cloudtrail\\benign\\ec2_describe_userdata_approved.json",
+          "category": "benign",
+          "detected": false,
+          "expected": false,
+          "correct": true
+        },
+        {
+          "rule": "baseline",
+          "file": "data\\raw\\cloudtrail\\held-out\\ec2_download_userdata_variant_02.json",
+          "category": "held-out",
+          "detected": false,
+          "expected": true,
+          "correct": false
+        },
+        {
+          "rule": "baseline",
+          "file": "data\\raw\\cloudtrail\\original\\ec2_download_userdata_original.json",
+          "category": "original",
+          "detected": true,
+          "expected": true,
+          "correct": true
+        },
+        {
+          "rule": "baseline",
+          "file": "data\\raw\\cloudtrail\\variants\\ec2_download_userdata_variant_01.json",
+          "category": "variants",
+          "detected": false,
+          "expected": true,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "rule": "generalized",
+      "rule_path": "rules\\generated\\aws_ec2_download_userdata.yml",
+      "metrics": {
+        "total_files": 5,
+        "true_positives": 3,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "true_negatives": 1,
+        "detection_rate": 1.0,
+        "false_alarm_rate": 0.5
+      },
+      "records": [
+        {
+          "rule": "generalized",
+          "file": "data\\raw\\cloudtrail\\benign\\ec2_describe_instance_benign.json",
+          "category": "benign",
+          "detected": false,
+          "expected": false,
+          "correct": true
+        },
+        {
+          "rule": "generalized",
+          "file": "data\\raw\\cloudtrail\\benign\\ec2_describe_userdata_approved.json",
+          "category": "benign",
+          "detected": true,
+          "expected": false,
+          "correct": false
+        },
+        {
+          "rule": "generalized",
+          "file": "data\\raw\\cloudtrail\\held-out\\ec2_download_userdata_variant_02.json",
+          "category": "held-out",
+          "detected": true,
+          "expected": true,
+          "correct": true
+        },
+        {
+          "rule": "generalized",
+          "file": "data\\raw\\cloudtrail\\original\\ec2_download_userdata_original.json",
+          "category": "original",
+          "detected": true,
+          "expected": true,
+          "correct": true
+        },
+        {
+          "rule": "generalized",
+          "file": "data\\raw\\cloudtrail\\variants\\ec2_download_userdata_variant_01.json",
+          "category": "variants",
+          "detected": true,
+          "expected": true,
+          "correct": true
+        }
+      ]
+    }
+  ]
+}
