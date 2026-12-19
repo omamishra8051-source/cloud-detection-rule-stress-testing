@@ -1,0 +1,16 @@
+techniques:
+  - id: aws.discovery.ec2-download-user-data
+    name: Download EC2 Instance User Data
+    platform: AWS
+    tactic: Discovery
+    cloudtrail_event_source: ec2.amazonaws.com
+    cloudtrail_event_name: DescribeInstanceAttribute
+    attacker_goal: Attempt to retrieve EC2 instance user data
+    success_condition: CloudTrail records a DescribeInstanceAttribute request with the userData attribute
+    stratus_command: stratus detonate aws.discovery.ec2-download-user-data
+    variant_fields:
+      - instance_id
+      - identity
+      - role
+      - region
+      - session
