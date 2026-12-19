@@ -90,3 +90,33 @@ Test whether an over-specific detection rule misses a valid attack variant while
 
 ```text
 aws.discovery.ec2-download-user-data
+
+## EXP-0002: Held-out variant evaluation
+
+**Date:** 2026-12-19
+
+**Status:** Complete
+
+### Objective
+
+Test whether the generalized rule detects a valid attack variant that was not used during refinement.
+
+### Evaluation split
+
+- Original attack: used for baseline testing.
+- Variant 01: observed during refinement.
+- Variant 02: held out until final evaluation.
+- Benign event: used for false-alarm testing.
+
+### Results
+
+| Rule | Original | Observed Variant 01 | Held-out Variant 02 | Benign event |
+|---|---:|---:|---:|---:|
+| Over-specific baseline | Detected | Missed | Missed | Ignored |
+| Generalized rule | Detected | Detected | Detected | Ignored |
+
+### Interpretation
+
+The baseline rule failed on the held-out variant because it included the original user-agent value. The generalized rule detected the held-out variant because it used the stable CloudTrail behaviour: `DescribeInstanceAttribute` with the `userData` attribute.
+
+The result provides an initial example of generalisation beyond the exact attack procedure. The experiment is limited to one technique and one held-out variant.
