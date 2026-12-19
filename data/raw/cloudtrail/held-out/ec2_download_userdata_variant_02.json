@@ -1,0 +1,32 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "eventTime": "2026-12-19T14:20:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstanceAttribute",
+      "awsRegion": "us-west-2",
+      "sourceIPAddress": "198.51.100.80",
+      "userAgent": "custom-cloud-tool/1.0",
+      "readOnly": true,
+      "requestParameters": {
+        "attribute": "userData",
+        "instanceId": "i-0a1b2c3d4e5f67890"
+      },
+      "responseElements": null,
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/audit-research-role/heldout-session",
+        "accountId": "000000000000",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "userName": "audit-research-role"
+          }
+        }
+      },
+      "eventCategory": "Management",
+      "managementEvent": true
+    }
+  ]
+}

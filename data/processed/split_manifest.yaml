@@ -1,0 +1,14 @@
+experiment_id: EXP-0002
+technique: aws.discovery.ec2-download-user-data
+
+original:
+  - data/raw/cloudtrail/original/ec2_download_userdata_original.json
+
+observed_variants:
+  - data/raw/cloudtrail/variants/ec2_download_userdata_variant_01.json
+
+held_out_variants:
+  - data/raw/cloudtrail/held-out/ec2_download_userdata_variant_02.json
+
+benign:
+  - data/raw/cloudtrail/benign/ec2_describe_instance_benign.json
