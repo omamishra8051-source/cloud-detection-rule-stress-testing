@@ -23,8 +23,14 @@ def main():
     parser = argparse.ArgumentParser(
         description="Build an LLM-ready Sigma rule-generation prompt."
     )
+
     parser.add_argument("--technique", required=True)
+    parser.add_argument(
+        "--threat-report",
+        help="Optional report path relative to the project root.",
+    )
     parser.add_argument("--output", required=True)
+
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parents[1]
@@ -42,11 +48,22 @@ def main():
         args.technique,
     )
 
-    report_path = root / next(
-        item["report"]
-        for item in generation_config["techniques"]
-        if item["id"] == args.technique
-    )
+    if args.threat_report:
+        report_path = Path(args.threat_report)
+
+        if not report_path.is_absolute():
+            report_path = root / report_path
+    else:
+        report_path = root / next(
+            item["report"]
+            for item in generation_config["techniques"]
+            if item["id"] == args.technique
+        )
+
+    if not report_path.exists():
+        raise FileNotFoundError(
+            f"Threat report not found: {report_path}"
+        )
 
     threat_report = report_path.read_text(encoding="utf-8")
 

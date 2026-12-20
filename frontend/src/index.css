@@ -1,0 +1,427 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #e8edf5;
+  background: #08111f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 80% 0%, rgba(41, 117, 255, 0.16), transparent 34rem),
+    #08111f;
+}
+
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+label {
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(1360px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 28px 0 64px;
+}
+
+.topbar,
+.panel-heading,
+.agent-title-row,
+.input-actions,
+.topbar-status {
+  display: flex;
+  align-items: center;
+}
+
+.topbar {
+  justify-content: space-between;
+  border-bottom: 1px solid #1d2b40;
+  padding-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #65d9c4;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: 1.45rem;
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  max-width: 680px;
+  margin-bottom: 18px;
+  font-size: clamp(2.4rem, 6vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.075em;
+}
+
+h3 {
+  margin-bottom: 0;
+  font-size: 1.25rem;
+}
+
+h4 {
+  margin-bottom: 0;
+  font-size: 1rem;
+}
+
+.topbar-status {
+  gap: 9px;
+  color: #9aabc0;
+  font-size: 0.85rem;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #65d9c4;
+  box-shadow: 0 0 16px #65d9c4;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 88px 0 68px;
+}
+
+.hero-description {
+  max-width: 610px;
+  color: #9aabc0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.hero-stat {
+  align-self: end;
+  min-width: 210px;
+  border-left: 1px solid #2b3b53;
+  padding-left: 24px;
+  color: #8ea1b8;
+}
+
+.hero-stat span,
+.hero-stat small,
+.metric-card span,
+.metric-card small {
+  display: block;
+}
+
+.hero-stat strong {
+  display: block;
+  margin: 10px 0;
+  color: #f2f7ff;
+  font-size: 1rem;
+}
+
+.hero-stat small,
+.metric-card small {
+  color: #72859c;
+}
+
+.workspace-grid,
+.bottom-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.workspace-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.bottom-grid {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 18px;
+}
+
+.panel,
+.metric-card {
+  border: 1px solid #203149;
+  background: rgba(13, 26, 44, 0.82);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.16);
+}
+
+.panel {
+  padding: 28px;
+  border-radius: 18px;
+}
+
+.panel-heading {
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.badge,
+.run-id,
+.agent-status {
+  border: 1px solid #2d4861;
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: #9aabc0;
+  font-size: 0.72rem;
+}
+
+.badge {
+  color: #65d9c4;
+  border-color: rgba(101, 217, 196, 0.35);
+}
+
+label:not(.upload-button) {
+  display: block;
+  margin: 18px 0 8px;
+  color: #b7c7d9;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #2b4059;
+  border-radius: 10px;
+  outline: none;
+  color: #e8edf5;
+  background: #0a1728;
+}
+
+select {
+  padding: 12px 14px;
+}
+
+textarea {
+  min-height: 230px;
+  resize: vertical;
+  padding: 14px;
+  line-height: 1.55;
+}
+
+select:focus,
+textarea:focus {
+  border-color: #65d9c4;
+}
+
+.input-actions {
+  gap: 12px;
+  min-height: 42px;
+  margin: 16px 0;
+}
+
+.upload-button {
+  display: inline-block;
+  border: 1px solid #39526e;
+  border-radius: 8px;
+  padding: 9px 13px;
+  color: #cbd8e8;
+  font-size: 0.82rem;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.file-name {
+  overflow: hidden;
+  color: #72859c;
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.primary-button {
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 16px;
+  color: #06121e;
+  background: #65d9c4;
+  font-weight: 800;
+}
+
+.primary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.agent-list {
+  display: grid;
+  gap: 12px;
+}
+
+.agent-card {
+  display: flex;
+  gap: 14px;
+  border: 1px solid #203149;
+  border-radius: 12px;
+  padding: 16px;
+  background: rgba(8, 17, 31, 0.6);
+}
+
+.agent-number {
+  color: #65d9c4;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.agent-content {
+  flex: 1;
+}
+
+.agent-title-row {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.agent-status.queued {
+  color: #ffd38a;
+  border-color: rgba(255, 211, 138, 0.4);
+}
+
+.agent-role {
+  margin: 7px 0;
+  color: #c1d1e1;
+  font-size: 0.82rem;
+}
+
+.agent-description {
+  margin-bottom: 0;
+  color: #72859c;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.metric-card {
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.metric-card span {
+  color: #8ea1b8;
+  font-size: 0.8rem;
+}
+
+.metric-card strong {
+  display: block;
+  margin: 15px 0 7px;
+  color: #f2f7ff;
+  font-size: 2rem;
+}
+
+@media (max-width: 850px) {
+  .hero,
+  .workspace-grid {
+    display: block;
+  }
+
+  .hero-stat {
+    margin-top: 35px;
+  }
+
+  .workflow-panel {
+    margin-top: 18px;
+  }
+
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    width: min(100% - 28px, 1360px);
+  }
+
+  .hero {
+    padding: 60px 0 42px;
+  }
+
+  .topbar-status {
+    display: none;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+}
+
+.error-message {
+  margin: 12px 0 0;
+  color: #ff9b9b;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.agent-status.running {
+  color: #ffd38a;
+  border-color: rgba(255, 211, 138, 0.45);
+}
+
+.agent-status.completed {
+  color: #65d9c4;
+  border-color: rgba(101, 217, 196, 0.45);
+}
+
+.agent-status.failed {
+  color: #ff9b9b;
+  border-color: rgba(255, 155, 155, 0.45);
+}
+
+.agent-status.waiting {
+  color: #72859c;
+}
+
+.artifact-panel {
+  grid-column: 1 / -1;
+  border: 1px solid #203149;
+  border-radius: 18px;
+  padding: 28px;
+  background: rgba(13, 26, 44, 0.82);
+}
+
+.artifact-panel h3 {
+  margin-bottom: 12px;
+}
+
+.artifact-path {
+  color: #9aabc0;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.validation-output {
+  margin: 18px 0 0;
+  border: 1px solid #203149;
+  border-radius: 10px;
+  padding: 14px;
+  color: #65d9c4;
+  background: #07101d;
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+}
