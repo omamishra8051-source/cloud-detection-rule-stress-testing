@@ -1,0 +1,24 @@
+title: EC2 Instance User Data Retrieval - Context Aware
+id: 3e7f6c41-2a91-4db8-9e35-7b6c2d1f8a04
+status: experimental
+description: Detects EC2 instance user-data retrieval attempts while excluding a documented approved operations role.
+author: Om Aditya Mishra
+date: 2026/12/20
+references:
+  - https://stratus-red-team.cloud/attack-techniques/AWS/aws.discovery.ec2-download-user-data/
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: ec2.amazonaws.com
+    eventName: DescribeInstanceAttribute
+    requestParameters.attribute: userData
+  filter_approved_role:
+    userIdentity.sessionContext.sessionIssuer.userName: operations-role
+  condition: selection and not filter_approved_role
+falsepositives:
+  - Approved security testing
+  - Incident response
+  - Infrastructure troubleshooting by an approved operations role
+level: medium

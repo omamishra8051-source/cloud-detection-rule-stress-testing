@@ -1,0 +1,19 @@
+title: EC2 Instance User Data Retrieval
+id: 1f4e3c8b-7a2e-4b1d-9f3e-8c7a6b5a4f3e
+status: experimental
+description: Detects when an actor attempts to retrieve EC2 instance user data by calling DescribeInstanceAttribute with the userData attribute. This technique may be used by attackers to discover secrets or configuration data embedded in instance user data.
+author: Cloud Detection Engineer
+date: 2026-03-30
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: ec2.amazonaws.com
+    eventName: DescribeInstanceAttribute
+    requestParameters.attribute: userData
+  condition: selection
+falsepositives:
+  - Legitimate administrative troubleshooting or configuration auditing scripts.
+  - Automated deployment and configuration management tools querying instance attributes.
+level: medium
