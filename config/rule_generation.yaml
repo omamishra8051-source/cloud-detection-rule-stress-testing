@@ -1,0 +1,18 @@
+prompt_template: prompts/sigma_rule_generation.md
+
+output_directory: rules/generated/llm
+
+validation:
+  require_yaml: true
+  require_uuid: true
+  require_cloudtrail_logsource: true
+  require_detection: true
+
+techniques:
+  - id: aws.discovery.ec2-download-user-data
+    report: data/raw/threat_reports/aws_ec2_download_userdata.md
+    output: rules/generated/llm/aws_ec2_download_userdata_llm.yml
+
+  - id: aws.persistence.iam-backdoor-user
+    report: data/raw/threat_reports/aws_iam_backdoor_user.md
+    output: rules/generated/llm/aws_iam_backdoor_user_llm.yml
