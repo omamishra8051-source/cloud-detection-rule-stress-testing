@@ -14,3 +14,19 @@ techniques:
       - role
       - region
       - session
+
+  - id: aws.persistence.iam-backdoor-user
+    name: Create an Access Key on an IAM User
+    platform: AWS
+    tactic: Persistence
+    cloudtrail_event_source: iam.amazonaws.com
+    cloudtrail_event_name: CreateAccessKey
+    attacker_goal: Establish persistence by creating an additional access key
+    success_condition: CloudTrail records a CreateAccessKey request for an IAM user
+    stratus_command: stratus detonate aws.persistence.iam-backdoor-user
+    variant_fields:
+      - user_name
+      - identity
+      - region
+      - session
+      - user_agent
