@@ -1,0 +1,31 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "eventTime": "2026-12-20T10:10:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "192.0.2.40",
+      "userAgent": "custom-iam-tool/1.0",
+      "readOnly": false,
+      "requestParameters": {
+        "userName": "service-user"
+      },
+      "responseElements": null,
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/audit-role/heldout-session",
+        "accountId": "000000000000",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "userName": "audit-role"
+          }
+        }
+      },
+      "eventCategory": "Management",
+      "managementEvent": true
+    }
+  ]
+}

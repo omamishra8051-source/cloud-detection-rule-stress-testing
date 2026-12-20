@@ -1,0 +1,147 @@
+{
+  "experiment_id": "EXP-0004",
+  "generated_at": "2026-12-20T05:27:21.677693+00:00",
+  "evaluations": [
+    {
+      "rule": "baseline",
+      "rule_path": "rules\\generated\\aws_iam_backdoor_user_baseline.yml",
+      "metrics": {
+        "total_files": 4,
+        "true_positives": 1,
+        "false_negatives": 2,
+        "false_positives": 0,
+        "true_negatives": 1,
+        "detection_rate": 0.3333333333333333,
+        "false_alarm_rate": 0.0
+      },
+      "records": [
+        {
+          "rule": "baseline",
+          "file": "data\\raw\\cloudtrail\\iam_backdoor_user\\benign\\i_am_backdoor_user_benign.json",
+          "category": "benign",
+          "detected": false,
+          "expected": false,
+          "correct": true
+        },
+        {
+          "rule": "baseline",
+          "file": "data\\raw\\cloudtrail\\iam_backdoor_user\\held-out\\i_am_backdoor_user_variant_02.json",
+          "category": "held-out",
+          "detected": false,
+          "expected": true,
+          "correct": false
+        },
+        {
+          "rule": "baseline",
+          "file": "data\\raw\\cloudtrail\\iam_backdoor_user\\original\\i_am_backdoor_user_original.json",
+          "category": "original",
+          "detected": true,
+          "expected": true,
+          "correct": true
+        },
+        {
+          "rule": "baseline",
+          "file": "data\\raw\\cloudtrail\\iam_backdoor_user\\variants\\i_am_backdoor_user_variant_01.json",
+          "category": "variants",
+          "detected": false,
+          "expected": true,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "rule": "generalized",
+      "rule_path": "rules\\generated\\aws_iam_backdoor_user.yml",
+      "metrics": {
+        "total_files": 4,
+        "true_positives": 3,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "true_negatives": 0,
+        "detection_rate": 1.0,
+        "false_alarm_rate": 1.0
+      },
+      "records": [
+        {
+          "rule": "generalized",
+          "file": "data\\raw\\cloudtrail\\iam_backdoor_user\\benign\\i_am_backdoor_user_benign.json",
+          "category": "benign",
+          "detected": true,
+          "expected": false,
+          "correct": false
+        },
+        {
+          "rule": "generalized",
+          "file": "data\\raw\\cloudtrail\\iam_backdoor_user\\held-out\\i_am_backdoor_user_variant_02.json",
+          "category": "held-out",
+          "detected": true,
+          "expected": true,
+          "correct": true
+        },
+        {
+          "rule": "generalized",
+          "file": "data\\raw\\cloudtrail\\iam_backdoor_user\\original\\i_am_backdoor_user_original.json",
+          "category": "original",
+          "detected": true,
+          "expected": true,
+          "correct": true
+        },
+        {
+          "rule": "generalized",
+          "file": "data\\raw\\cloudtrail\\iam_backdoor_user\\variants\\i_am_backdoor_user_variant_01.json",
+          "category": "variants",
+          "detected": true,
+          "expected": true,
+          "correct": true
+        }
+      ]
+    },
+    {
+      "rule": "context_aware_refined",
+      "rule_path": "rules\\refined\\aws_iam_backdoor_user_context_aware.yml",
+      "metrics": {
+        "total_files": 4,
+        "true_positives": 3,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "true_negatives": 1,
+        "detection_rate": 1.0,
+        "false_alarm_rate": 0.0
+      },
+      "records": [
+        {
+          "rule": "context_aware_refined",
+          "file": "data\\raw\\cloudtrail\\iam_backdoor_user\\benign\\i_am_backdoor_user_benign.json",
+          "category": "benign",
+          "detected": false,
+          "expected": false,
+          "correct": true
+        },
+        {
+          "rule": "context_aware_refined",
+          "file": "data\\raw\\cloudtrail\\iam_backdoor_user\\held-out\\i_am_backdoor_user_variant_02.json",
+          "category": "held-out",
+          "detected": true,
+          "expected": true,
+          "correct": true
+        },
+        {
+          "rule": "context_aware_refined",
+          "file": "data\\raw\\cloudtrail\\iam_backdoor_user\\original\\i_am_backdoor_user_original.json",
+          "category": "original",
+          "detected": true,
+          "expected": true,
+          "correct": true
+        },
+        {
+          "rule": "context_aware_refined",
+          "file": "data\\raw\\cloudtrail\\iam_backdoor_user\\variants\\i_am_backdoor_user_variant_01.json",
+          "category": "variants",
+          "detected": true,
+          "expected": true,
+          "correct": true
+        }
+      ]
+    }
+  ]
+}

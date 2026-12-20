@@ -1,0 +1,31 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "eventTime": "2026-12-20T10:15:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.0.40",
+      "userAgent": "approved-key-rotation-service",
+      "readOnly": false,
+      "requestParameters": {
+        "userName": "deployment-service"
+      },
+      "responseElements": null,
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/operations-role/key-rotation",
+        "accountId": "000000000000",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "userName": "operations-role"
+          }
+        }
+      },
+      "eventCategory": "Management",
+      "managementEvent": true
+    }
+  ]
+}

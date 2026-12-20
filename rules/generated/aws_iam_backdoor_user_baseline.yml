@@ -1,0 +1,20 @@
+title: AWS IAM Access Key Creation - Baseline
+id: 5c8e7b2b-6c96-4d12-b2e4-3028d16d9e41
+status: experimental
+description: Baseline rule generated from the exact documented access-key creation procedure.
+author: Om Aditya Mishra
+date: 2026/12/20
+references:
+  - https://stratus-red-team.cloud/attack-techniques/AWS/aws.persistence.iam-backdoor-user/
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName: CreateAccessKey
+    userAgent: stratus-red-team-simulation
+  condition: selection
+falsepositives:
+  - Approved security testing
+level: high

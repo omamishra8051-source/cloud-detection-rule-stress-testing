@@ -1,0 +1,26 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "eventTime": "2026-12-20T10:00:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.20",
+      "userAgent": "stratus-red-team-simulation",
+      "readOnly": false,
+      "requestParameters": {
+        "userName": "target-user"
+      },
+      "responseElements": null,
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/compromised-user",
+        "accountId": "000000000000",
+        "userName": "compromised-user"
+      },
+      "eventCategory": "Management",
+      "managementEvent": true
+    }
+  ]
+}

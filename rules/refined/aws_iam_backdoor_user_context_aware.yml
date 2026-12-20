@@ -1,0 +1,25 @@
+title: AWS IAM Access Key Creation - Context Aware
+id: 6db7f4bc-23ac-4b8d-9d3f-41c1f6d4b2a7
+status: experimental
+description: Detects IAM access-key creation while excluding a documented approved operations role.
+author: Om Aditya Mishra
+date: 2026/12/20
+references:
+  - https://stratus-red-team.cloud/attack-techniques/AWS/aws.persistence.iam-backdoor-user/
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName: CreateAccessKey
+  filter_approved_role:
+    userIdentity.sessionContext.sessionIssuer.userName: operations-role
+  condition: selection and not filter_approved_role
+falsepositives:
+  - Approved access-key rotation by another authorized workflow
+  - Approved security testing
+level: high
