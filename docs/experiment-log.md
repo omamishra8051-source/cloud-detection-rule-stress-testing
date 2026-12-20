@@ -239,3 +239,37 @@ The refined rule excluded:
 
 ```text
 userIdentity.sessionContext.sessionIssuer.userName: operations-role
+
+@'
+
+## EXP-LLM-IAM-0001 — Gemini-generated rule and context-aware refinement
+
+**Date:** 2026-12-20  
+**Technique:** `aws.persistence.iam-backdoor-user`  
+**Provider:** Google Gemini API through Google AI Studio Free Tier  
+**Model:** `gemini-3.5-flash-lite`  
+**Prompt:** `data/processed/prompts/aws_iam_backdoor_user_prompt.md`
+
+### Generated rule
+
+`rules/generated/llm/aws_iam_backdoor_user_llm.yml`
+
+The generated Sigma rule passed local validation and detected all three IAM attack cases, including the held-out variant. It also detected the approved key-rotation workflow.
+
+| Case | Result |
+|---|---|
+| Original attack | Detected |
+| Observed variant | Detected |
+| Held-out variant | Detected |
+| Approved key-rotation activity | False positive |
+
+Generated-rule detection rate was `1.00` across the three attack cases. The false-alarm rate was `1.00` across the one benign case.
+
+### Context-aware refinement
+
+`rules/refined/llm/aws_iam_backdoor_user_llm_context_aware.yml`
+
+The refined rule excluded:
+
+```text
+userIdentity.sessionContext.sessionIssuer.userName: operations-role

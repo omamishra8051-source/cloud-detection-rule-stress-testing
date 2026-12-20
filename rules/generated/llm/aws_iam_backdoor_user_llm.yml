@@ -1,0 +1,17 @@
+title: IAM Access Key Creation for Persistence
+id: 1f8b4c9e-2a6d-4e73-b8a1-5d9c3f7e1b2a
+status: experimental
+description: Detects the creation of an additional access key for an IAM user, which can be used by an attacker to establish persistence.
+author: Cloud Detection Engineer
+date: 2026-03-30
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName: CreateAccessKey
+  condition: selection
+falsepositives:
+  - Legitimate administrative actions where IT personnel or automated pipelines provision programmatic access keys for users.
+level: medium
