@@ -172,3 +172,35 @@ The generalized rule detected all attack events, including the held-out variant,
 The context-aware refined rule excluded the documented approved operations role. It preserved detection of the original, observed, and held-out attack variants while removing the false alarm in this dataset.
 
 The result is limited to one technique, two variants, and two benign events. The exclusion condition may not generalise to every organisation and must be evaluated against additional identities and workflows.
+
+## EXP-0005: IAM access-key detection evaluation
+
+**Date:** 2026-12-20
+
+**Status:** Complete
+
+### Objective
+
+Evaluate baseline, generalized, and context-aware refined rules for the IAM access-key creation technique.
+
+### Technique
+
+```text
+aws.persistence.iam-backdoor-user
+
+
+Then add this summary:
+
+```markdown
+## Cross-technique pilot summary
+
+The project has now evaluated two AWS techniques using the same local pipeline.
+
+| Technique | Baseline detection | Generalized detection | Refined detection | Generalized false alarms | Refined false alarms |
+|---|---:|---:|---:|---:|---:|
+| EC2 user-data retrieval | 0.33 | 1.00 | 1.00 | 0.50 | 0.00 |
+| IAM access-key creation | 0.33 | 1.00 | 1.00 | 1.00 | 0.00 |
+
+Across both pilot techniques, the baseline rules missed valid variants. Generalized rules detected the variants but produced false alarms on approved activity. Context-aware refinement restored the false-alarm rate to zero in the current synthetic datasets while preserving attack detection.
+
+These results are preliminary because the evaluation uses synthetic CloudTrail logs and a small number of variants.
