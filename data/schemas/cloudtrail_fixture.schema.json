@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Synthetic CloudTrail Fixture",
+  "type": "object",
+  "required": [
+    "Records"
+  ],
+  "properties": {
+    "Records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "eventVersion",
+          "eventTime",
+          "eventSource",
+          "eventName",
+          "awsRegion",
+          "requestParameters",
+          "userIdentity",
+          "eventCategory",
+          "managementEvent"
+        ],
+        "properties": {
+          "eventVersion": {
+            "type": "string"
+          },
+          "eventTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "eventSource": {
+            "type": "string"
+          },
+          "eventName": {
+            "type": "string"
+          },
+          "awsRegion": {
+            "type": "string"
+          },
+          "sourceIPAddress": {
+            "type": "string"
+          },
+          "userAgent": {
+            "type": "string"
+          },
+          "readOnly": {
+            "type": "boolean"
+          },
+          "requestParameters": {
+            "type": "object"
+          },
+          "responseElements": {},
+          "userIdentity": {
+            "type": "object"
+          },
+          "eventCategory": {
+            "type": "string"
+          },
+          "managementEvent": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

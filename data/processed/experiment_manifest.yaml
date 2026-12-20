@@ -1,0 +1,45 @@
+project: cloud-detection-rule-stress-testing
+manifest_version: "1.0"
+
+experiments:
+  - id: EXP-0002
+    technique: aws.discovery.ec2-download-user-data
+    event_source: ec2.amazonaws.com
+    event_name: DescribeInstanceAttribute
+    rule_files:
+      baseline: rules/generated/aws_ec2_download_userdata_baseline.yml
+      generalized: rules/generated/aws_ec2_download_userdata.yml
+      refined: rules/refined/aws_ec2_download_userdata_context_aware.yml
+    datasets:
+      original:
+        - data/raw/cloudtrail/original/ec2_download_userdata_original.json
+      observed_variants:
+        - data/raw/cloudtrail/variants/ec2_download_userdata_variant_01.json
+      held_out_variants:
+        - data/raw/cloudtrail/held-out/ec2_download_userdata_variant_02.json
+      benign:
+        - data/raw/cloudtrail/benign/ec2_describe_instance_benign.json
+        - data/raw/cloudtrail/benign/ec2_describe_userdata_approved.json
+    results:
+      - data/processed/experiment_0002_results.json
+      - data/processed/experiment_0004_results.json
+
+  - id: EXP-0005
+    technique: aws.persistence.iam-backdoor-user
+    event_source: iam.amazonaws.com
+    event_name: CreateAccessKey
+    rule_files:
+      baseline: rules/generated/aws_iam_backdoor_user_baseline.yml
+      generalized: rules/generated/aws_iam_backdoor_user.yml
+      refined: rules/refined/aws_iam_backdoor_user_context_aware.yml
+    datasets:
+      original:
+        - data/raw/cloudtrail/iam_backdoor_user/original/iam_backdoor_user_original.json
+      observed_variants:
+        - data/raw/cloudtrail/iam_backdoor_user/variants/iam_backdoor_user_variant_01.json
+      held_out_variants:
+        - data/raw/cloudtrail/iam_backdoor_user/held-out/iam_backdoor_user_variant_02.json
+      benign:
+        - data/raw/cloudtrail/iam_backdoor_user/benign/iam_backdoor_user_benign.json
+    results:
+      - data/processed/experiment_0005_iam_results.json
