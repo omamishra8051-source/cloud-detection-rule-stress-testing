@@ -35,11 +35,54 @@ logsource:
   service: cloudtrail
 ```
 
-The `detection` section must contain:
+## Detection structure requirements
 
-- One or more stable event fields from the report.
-- A valid `condition`.
-- No unsupported fields invented without evidence from the report.
+The `detection` section must contain a key named exactly `selection`.
+
+All primary event-matching fields must be nested under `selection`.
+
+Use this structure:
+
+```yaml
+detection:
+  selection:
+    eventSource: example.amazonaws.com
+    eventName: ExampleApiCall
+    requestParameters.someField: expectedValue
+  condition: selection
+```
+
+The `condition` must reference the exact key `selection`.
+
+Do not split the primary detection into keys such as:
+
+```yaml
+selection_source:
+selection_name:
+selection_attribute:
+```
+
+Do not use a condition that references undefined or separately invented selection keys.
+
+If an exclusion filter is justified by the report, use this structure:
+
+```yaml
+detection:
+  selection:
+    eventSource: example.amazonaws.com
+    eventName: ExampleApiCall
+  filter_approved_activity:
+    userIdentity.sessionContext.sessionIssuer.userName: approved-role
+  condition: selection and not filter_approved_activity
+```
+
+The detection section must:
+
+- Use stable event fields from the report or structured technique metadata.
+- Include the documented event source and event name when available.
+- Include relevant nested request parameters when available.
+- Avoid unsupported fields invented without evidence from the report.
+- Generalise to valid attack variants that preserve the same attacker goal.
 
 ## Detection design rules
 
